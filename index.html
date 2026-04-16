@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Vaishnavi 💖</title>
+
+<style>
+body {
+  margin:0;
+  background:black;
+  color:white;
+  text-align:center;
+  font-family:sans-serif;
+  overflow:hidden;
+}
+
+img {
+  width:260px;
+  border-radius:20px;
+  margin-top:20px;
+  box-shadow:0 0 20px pink;
+  animation: fade 1s;
+}
+
+@keyframes fade {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+#cake {
+  font-size:90px;
+  cursor:pointer;
+}
+
+button {
+  padding:12px 25px;
+  font-size:18px;
+  border-radius:10px;
+  border:none;
+  background:pink;
+  color:black;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="text">Tap to Start 🎧</h1>
+<button onclick="start()">Start</button>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+
+// 📸 YOUR IMAGES
+let images = [
+"https://lh3.googleusercontent.com/d/1YomqKNXA2_EDLK1Cxp2JZEXQsmVebNn9",
+"https://lh3.googleusercontent.com/d/18rkEW03vgsr3GZga8mevJz-h-dHd1mAk",
+"https://lh3.googleusercontent.com/d/1nORJ-ztkbaaBmFu_4hVBNnGvSu4G0dXt",
+"https://lh3.googleusercontent.com/d/1YBDoOMxlvCy2g8Z4EdlhsFJ9mxbzcUxM",
+"https://lh3.googleusercontent.com/d/1NGECI7vT5KPkf2ga7nsKhAnP2uhGAv6K",
+"https://lh3.googleusercontent.com/d/1BDXQ2ZmveCe-APlUgv-u_czuJDoUZrfW",
+"https://lh3.googleusercontent.com/d/1HgDXHW_y0dSH1v40kCdD_hmlreGGgLWU",
+"https://lh3.googleusercontent.com/d/1TbN28tII_XL-cjavcfYX1j4Kgwcm3_qQ",
+"https://lh3.googleusercontent.com/d/1cZP45sHf9dirrCsVZtdwU1c_k8cVJeNz"
+];
+
+// 💬 TEXTS
+let texts = [
+"You know… you look really pretty here 😊",
+"Okay yeah… this one is actually unfair 😭✨",
+"And then there's this version of you… I like it 💫",
+"This one though… kinda different 👀",
+"You really don't try… and still stand out 🫶",
+"Not gonna lie… this might be my favorite 😌",
+"And yeah… I saved this one for last ❤️",
+"This one just hits different ✨",
+"Couldn't end without this one 💖"
+];
+
+// 🎬 START
+function start(){
+  document.querySelector("button").remove();
+  document.getElementById("music").play();
+
+  let c = 3;
+  let t = setInterval(()=>{
+    document.getElementById("text").innerText = c;
+    c--;
+    if(c < 0){
+      clearInterval(t);
+      showCake();
+    }
+  },1000);
+}
+
+// 🎂 CAKE
+function showCake(){
+  document.body.innerHTML = `
+    <h2>Tap the cake 🎂</h2>
+    <div id="cake">🎂</div>
+  `;
+  document.getElementById("cake").onclick = () => showSlide(0);
+}
+
+// 📸 SLIDESHOW
+function showSlide(i){
+  if(i >= images.length){
+    finalMsg();
+    return;
+  }
+
+  document.body.innerHTML = `
+    <img src="${images[i]}">
+    <p>${texts[i]}</p>
+  `;
+
+  setTimeout(()=>showSlide(i+1),3000);
+}
+
+// 💖 FINAL MESSAGE
+function finalMsg(){
+  document.body.innerHTML = `
+  <h1>Happy 16th Birthday Vaishnavi ❤️</h1>
+  <p style="padding:20px;font-size:18px;">
+  16 already… kinda crazy, but it suits you perfectly 💫<br><br>
+
+  The more I've known you, the more I've realized how effortlessly you stand out…  
+  like you don't even try, it just happens 😊<br><br>
+
+  The way you smile, the way you talk… it actually stays with people longer than you'd think 🫶<br><br>
+
+  I'm really glad I got to know you… and yeah, I won't say too much,  
+  but there's definitely a little extra love for you today 😌💖<br><br>
+
+  Enjoy your day, Vaishnavi 👑🎉
+  </p>
+  `;
+  confetti();
+}
+
+// 🎉 CONFETTI
+function confetti(){
+  setInterval(()=>{
+    let e = document.createElement("div");
+    e.innerHTML = ["🎉","💖","✨","🎈"][Math.floor(Math.random()*4)];
+    e.style.position = "absolute";
+    e.style.left = Math.random()*100 + "%";
+    e.style.top = "-10px";
+    e.style.fontSize = "24px";
+    document.body.appendChild(e);
+
+    let fall = setInterval(()=>{
+      e.style.top = (e.offsetTop + 5) + "px";
+      if(e.offsetTop > window.innerHeight){
+        clearInterval(fall);
+        e.remove();
+      }
+    },30);
+  },200);
+}
+
+</script>
+
+</body>
+</html>
